@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5e0a0e">
+<title>Murlan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="net" hidden>Po lidhemi me serverin…</div>
+<div id="toast" hidden></div>
+
+<!-- Hyrja -->
+<section id="home">
+ <div class="poster">
+  <h1>Murlan</h1>
+  <p>Loja shqiptare me letra. Luaj me shokët online, ose kundër kompjuterit.</p>
+  <div class="fan" id="fan"></div>
+ </div>
+ <div class="forms">
+  <a class="back" href="../">← Të gjitha lojërat</a>
+  <div>
+   <label for="name">Emri yt</label>
+   <input id="name" maxlength="16" autocomplete="nickname" placeholder="p.sh. Besa">
+  </div>
+  <div class="stackb">
+   <button class="redb" id="bCreate">Krijo dhomë dhe fto shokët</button>
+   <button class="ghost" id="bSolo">Luaj kundër kompjuterit</button>
+  </div>
+  <div class="or">ose hyr me kod</div>
+  <div>
+   <label for="code">Kodi i dhomës</label>
+   <div class="row">
+    <input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="ABCDE">
+    <button class="pri" id="bJoin">Hyr</button>
+   </div>
+  </div>
+  <p class="note">Vendet bosh i zë kompjuteri kur fillon loja. Nëse të bie interneti, rihyn në lojë vetë.</p>
+ </div>
+</section>
+
+<!-- Dhoma e pritjes -->
+<section id="lobby" hidden>
+ <div class="lobhead">
+  <p>Kodi i dhomës</p>
+  <div class="code" id="lcode"></div>
+  <p>Dërgoju shokëve kodin ose lidhjen.</p>
+  <div class="row">
+   <button class="pri" id="bCopy">Kopjo lidhjen</button>
+   <button class="ghost" id="bShare" hidden>Ndaje</button>
+  </div>
+ </div>
+ <div class="seats" id="slots"></div>
+ <div class="lobfoot">
+  <p id="lmsg"></p>
+  <button class="ghost" id="bLeave1">Dil</button>
+  <button class="redb" id="bStart">Fillo lojën</button>
+ </div>
+</section>
+
+<!-- Loja -->
+<section id="game" hidden>
+ <header>
+  <h1>Murlan</h1>
+  <div class="scores" id="scores"></div>
+  <span class="tag">Dhoma <b id="gcode"></b></span>
+  <button class="ghost" id="bLeave2">Dil</button>
+ </header>
+ <main id="table">
+  <section class="seat" id="s1"></section>
+  <section class="seat" id="s2"></section>
+  <section class="seat" id="s3"></section>
+  <section id="pile"><div id="pcards"></div><div id="plbl"></div></section>
+  <section id="me">
+   <div id="hand" aria-label="Letrat e tua"></div>
+   <div class="bar">
+    <div id="msg" aria-live="polite"></div>
+    <div class="btns">
+     <button class="ghost" id="bHint">Ndihmë</button>
+     <button class="ghost" id="bPass">Pas</button>
+     <button class="pri" id="bPlay">Luaj</button>
+    </div>
+   </div>
+  </section>
+  <div id="ov"><div class="dlg" id="dlg"></div></div>
+ </main>
+ <div class="lower">
+  <section>
+   <h3>Çfarë ndodhi</h3>
+   <ul id="log"></ul>
+  </section>
+  <section>
+   <h3>Rregullat shkurt</h3>
+   <ul class="rules">
+    <li><b>Qëllimi</b>Mbaro letrat i pari. Vendi 1 merr 3 pikë, vendi 2 merr 2, vendi 3 merr 1, i fundit 0. Fiton kush arrin 21.</li>
+    <li><b>Fuqia e letrave</b>3, 4 … K, A, 2, xhokeri i zi, xhokeri i kuq.</li>
+    <li><b>Kombinimet</b>Letër e vetme, çift, treshe, ose varg me 5+ letra: 3 deri A, A-2-3-4-5…, ose 2-3-4-5-6…, pa xhokerë dhe pa K-A-2.</li>
+    <li><b>Bomba</b>Katër letra të njëjta e mundin çdo gjë. Vetëm një bombë më e fortë e mund.</li>
+    <li><b>Pas</b>Kur të gjithë thonë pas, ai që hodhi i fundit fillon dorën e re. Ke 40 sekonda për çdo hedhje.</li>
+    <li><b>Fillimi dhe ndërrimi</b>Raundin e parë e fillon kush ka 3♠. Pastaj i fundit i jep fituesit letrën më të mirë, merr një prapa dhe fillon ai.</li>
+   </ul>
+  </section>
+ </div>
+</section>
+
+<script src="../config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

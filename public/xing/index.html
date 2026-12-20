@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a3a20">
+<title>Xing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="net" hidden>Po lidhemi me serverin…</div>
+<div id="toast" hidden></div>
+
+<!-- Hyrja -->
+<section id="home">
+ <div class="poster">
+  <h1>Xing</h1>
+  <p>Loja me letra me ortak. Merr tokën, bëj Xing, mos ia lër kundërshtarit.</p>
+  <div class="floors" id="floors"></div>
+ </div>
+ <div class="forms">
+  <a class="back" href="../">← Të gjitha lojërat</a>
+  <div>
+   <label for="name">Emri yt</label>
+   <input id="name" maxlength="16" autocomplete="nickname" placeholder="p.sh. Besa">
+  </div>
+  <div>
+   <span class="lab">Varianti</span>
+   <div class="seg seg3" id="segHome">
+    <button data-mode="4" aria-pressed="false">4 letra</button>
+    <button data-mode="6" aria-pressed="true">6 letra</button>
+    <button data-mode="12" aria-pressed="false">12 letra</button>
+   </div>
+   <p class="note" id="vnoteHome"></p>
+  </div>
+  <div class="stackb">
+   <button class="dark" id="bCreate">Krijo dhomë dhe fto shokët</button>
+   <button class="ghost" id="bSolo">Luaj me kompjuterin</button>
+  </div>
+  <div class="or">ose hyr me kod</div>
+  <div>
+   <label for="code">Kodi i dhomës</label>
+   <div class="row">
+    <input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="ABCDE">
+    <button class="pri" id="bJoin">Hyr</button>
+   </div>
+  </div>
+  <p class="note">Luhet me ortak: luan me atë që ulet përballë. Vendet bosh i zë kompjuteri.</p>
+ </div>
+</section>
+
+<!-- Dhoma e pritjes -->
+<section id="lobby" hidden>
+ <div class="lobhead">
+  <p>Kodi i dhomës</p>
+  <div class="code" id="lcode"></div>
+  <p>Dërgoju shokëve kodin ose lidhjen.</p>
+  <div class="row">
+   <button class="pri" id="bCopy">Kopjo lidhjen</button>
+   <button class="ghost" id="bShare" hidden>Ndaje</button>
+  </div>
+ </div>
+ <div class="lobmode">
+  <span class="lab">Varianti</span>
+  <div class="seg seg3" id="segLobby">
+   <button data-mode="4" aria-pressed="false">4 letra</button>
+   <button data-mode="6" aria-pressed="true">6 letra</button>
+   <button data-mode="12" aria-pressed="false">12 letra</button>
+  </div>
+  <p class="note" id="vnoteLobby"></p>
+ </div>
+ <div class="seats" id="slots"></div>
+ <div class="lobfoot">
+  <p id="lmsg"></p>
+  <button class="ghost" id="bLeave1">Dil</button>
+  <button class="dark" id="bStart">Fillo lojën</button>
+ </div>
+</section>
+
+<!-- Loja -->
+<section id="game" hidden>
+ <header>
+  <h1>Xing</h1>
+  <span class="katb" id="katb"></span>
+  <div class="scores" id="scores"></div>
+  <span class="tag">Dhoma <b id="gcode"></b></span>
+  <button class="ghost" id="bLeave2">Dil</button>
+ </header>
+ <main id="table">
+  <section class="seat" id="s1"></section>
+  <section class="seat" id="s2"></section>
+  <section class="seat" id="s3"></section>
+  <section id="pile"><div class="flash" id="flash"></div><div id="pc"></div><div id="plbl"></div></section>
+  <section id="me">
+   <div id="hand" aria-label="Letrat e tua"></div>
+   <div class="bar">
+    <div id="msg" aria-live="polite"></div>
+    <div class="btns">
+     <button class="ghost" id="bHint">Ndihmë</button>
+     <button class="pri" id="bPlay">Luaj</button>
+    </div>
+   </div>
+  </section>
+  <div id="ov"><div class="dlg" id="dlg"></div></div>
+ </main>
+ <div class="lower">
+  <section>
+   <h3>Çfarë ndodhi</h3>
+   <ul id="log"></ul>
+  </section>
+  <section>
+   <h3>Pikët sipas raundeve</h3>
+   <div class="scroll"><table class="hist" id="hist"></table></div>
+   <h3>Rregullat shkurt</h3>
+   <ul class="rules">
+    <li><b>Marrja e tokës</b>Hidh një letër me të njëjtën vlerë si letra e sipërme, ose një fant (J), dhe merr gjithë tokën. Lulja s'ka rëndësi.</li>
+    <li><b>Xingu</b>Kur në tokë është vetëm një letër dhe ti hedh të njëjtën vlerë: Xing, 10 pikë. Fant mbi fant: 20 pikë. Fanti mbi një letër tjetër e merr, por s'është Xing.</li>
+    <li><b>Toka e parë</b>3 letra të mbyllura dhe 1 e hapur. Të mbyllurat i sheh vetëm skuadra që e merr tokën. Nëse e hapura është fant, e merr ai që preu.</li>
+    <li><b>Letra e ndarësit</b>Letra e fundit e ndarësit zbulohet që në fillim dhe mbetet e njohur derisa ai ta hedhë.</li>
+    <li><b>Pikët (4 dhe 6 letra)</b>Çdo as 1, çdo fant 1, 2♣ 2, 10♦ 3, shumica e letrave (27+) 3. Fiton skuadra që arrin 101.</li>
+    <li><b>12 letra</b>Numërohen vetëm Xinget. Fiton skuadra që arrin 11 Xinge. Kur të dyja e kalojnë cakun në të njëjtin raund, loja shtyhet.</li>
+   </ul>
+  </section>
+ </div>
+</section>
+
+<script src="../config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

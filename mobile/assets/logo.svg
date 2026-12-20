@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="38%" r="72%">
+      <stop offset="0" stop-color="#3a2a20"/>
+      <stop offset="1" stop-color="#1b1410"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#g)"/>
+  <!-- Tri letra me ngjyrat e tri lojërave: Murlan (e kuqe), Pesëkatëshi (bruz), Xing (jeshile) -->
+  <g transform="translate(512 540)">
+    <g transform="rotate(-22) translate(-40 -20)">
+      <rect x="-105" y="-150" width="210" height="296" rx="24" fill="#ffffff" stroke="#8e1418" stroke-width="14"/>
+      <text x="-80" y="-88" font-family="Georgia, serif" font-weight="700" font-size="62" fill="#16181d">A</text>
+      <text x="0" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="150" fill="#16181d">♠</text>
+    </g>
+    <g transform="rotate(22) translate(40 -20)">
+      <rect x="-105" y="-150" width="210" height="296" rx="24" fill="#ffffff" stroke="#1d7a47" stroke-width="14"/>
+      <text x="-80" y="-88" font-family="Georgia, serif" font-weight="700" font-size="62" fill="#c8102e">J</text>
+      <text x="0" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="150" fill="#c8102e">♦</text>
+    </g>
+    <g transform="translate(0 -60)">
+      <rect x="-105" y="-150" width="210" height="296" rx="24" fill="#ffffff" stroke="#12707f" stroke-width="14"/>
+      <text x="-80" y="-88" font-family="Georgia, serif" font-weight="700" font-size="62" fill="#c8102e">7</text>
+      <text x="0" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="150" fill="#c8102e">♥</text>
+    </g>
+  </g>
+</svg>

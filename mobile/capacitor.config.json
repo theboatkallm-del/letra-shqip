@@ -1,0 +1,9 @@
+{
+  "appId": "al.letrashqip.app",
+  "appName": "Letra Shqip",
+  "webDir": "www",
+  "backgroundColor": "#1b1410",
+  "android": {
+    "allowMixedContent": false
+  }
+}

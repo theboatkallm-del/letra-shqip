@@ -1,0 +1,28 @@
+:root{color-scheme:light dark;--bg:light-dark(#faf6f0,#14100d);--ink:light-dark(#1b1410,#f3ece4);--mut:light-dark(#6b5d52,#b9aba0);--card:light-dark(#ffffff,#211a15)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.top{padding:36px max(20px,5vw) 12px;max-width:1100px;margin:0 auto}
+h1{font:400 clamp(34px,7vw,56px)/1.05 "Alfa Slab One",Georgia,serif;margin:0}
+.top p{margin:8px 0 0;color:var(--mut);font-size:18px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;padding:20px max(20px,5vw) 28px;max-width:1100px;margin:0 auto}
+.game{--a:#8e1418;--b:#5e0a0e;--hi:#ffd166;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;color:#fff;text-decoration:none;background:radial-gradient(ellipse at 40% 25%,var(--a),var(--b) 85%);box-shadow:0 10px 30px #0003;transition:transform .15s}
+.game:hover{transform:translateY(-3px)}
+.game:focus-visible{outline:4px solid var(--hi);outline-offset:3px}
+.pk{--a:#12707f;--b:#05323b;--hi:#ff8a5c}
+.xing{--a:#1d7a47;--b:#0a3a20;--hi:#f2c14e}
+.art{display:flex;justify-content:center;padding:26px 0 8px;height:140px}
+.c{width:62px;aspect-ratio:5/7;border-radius:9px;background:#fff;color:#16181d;font:800 20px/1 "Work Sans",sans-serif;padding:6px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:2px 4px 10px #0006;margin:0 -1px}
+.c:nth-child(2){transform:translateY(-6px)}
+.c i{font-style:normal;font-size:34px;align-self:center;margin-bottom:8px}
+.c.r{color:#c8102e}
+.c:nth-child(1){transform:rotate(-10deg) translateY(6px)}
+.c:nth-child(3){transform:rotate(10deg) translateY(6px)}
+.c.j{color:#c8102e;align-items:center;justify-content:center;font-size:30px}
+.txt{padding:6px 22px 0;flex:1}
+.txt h2{font:400 30px/1.1 "Alfa Slab One",serif;margin:0 0 6px;color:var(--hi)}
+.txt p{margin:0 0 10px;opacity:.95}
+.meta{font-size:14px;opacity:.85}
+.go{display:block;margin:16px 22px 22px;text-align:center;font-weight:800;font-size:17px;padding:12px;border-radius:12px;background:var(--hi);color:#1b1410}
+.foot{max-width:1100px;margin:0 auto;padding:0 max(20px,5vw) 40px;color:var(--mut);font-size:15px}
+.foot a{color:inherit}
+@media(max-width:640px){.top{padding-top:24px}.art{height:118px;padding-top:18px}.c{width:54px}}

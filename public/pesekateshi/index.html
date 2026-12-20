@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05323b">
+<title>Pesëkatëshi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="net" hidden>Po lidhemi me serverin…</div>
+<div id="toast" hidden></div>
+
+<!-- Hyrja -->
+<section id="home">
+ <div class="poster">
+  <h1>Pesëkatëshi</h1>
+  <p>Minuset dhe Shtatat, pesë kate. Luaj me shokët online, individualisht ose me ortak.</p>
+  <div class="floors" id="floors"></div>
+ </div>
+ <div class="forms">
+  <a class="back" href="../">← Të gjitha lojërat</a>
+  <div>
+   <label for="name">Emri yt</label>
+   <input id="name" maxlength="16" autocomplete="nickname" placeholder="p.sh. Besa">
+  </div>
+  <div>
+   <span class="lab">Si luhet</span>
+   <div class="seg" id="segHome">
+    <button data-mode="solo" aria-pressed="true">Individualisht</button>
+    <button data-mode="team" aria-pressed="false">Me ortak</button>
+   </div>
+  </div>
+  <div class="stackb">
+   <button class="dark" id="bCreate">Krijo dhomë dhe fto shokët</button>
+   <button class="ghost" id="bSolo">Luaj kundër kompjuterit</button>
+  </div>
+  <div class="or">ose hyr me kod</div>
+  <div>
+   <label for="code">Kodi i dhomës</label>
+   <div class="row">
+    <input id="code" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="ABCDE">
+    <button class="pri" id="bJoin">Hyr</button>
+   </div>
+  </div>
+  <p class="note">Vendet bosh i zë kompjuteri kur fillon loja. Me ortak, luan me atë që ulet përballë.</p>
+ </div>
+</section>
+
+<!-- Dhoma e pritjes -->
+<section id="lobby" hidden>
+ <div class="lobhead">
+  <p>Kodi i dhomës</p>
+  <div class="code" id="lcode"></div>
+  <p>Dërgoju shokëve kodin ose lidhjen.</p>
+  <div class="row">
+   <button class="pri" id="bCopy">Kopjo lidhjen</button>
+   <button class="ghost" id="bShare" hidden>Ndaje</button>
+  </div>
+ </div>
+ <div class="lobmode">
+  <span class="lab">Si luhet</span>
+  <div class="seg" id="segLobby">
+   <button data-mode="solo" aria-pressed="true">Individualisht</button>
+   <button data-mode="team" aria-pressed="false">Me ortak</button>
+  </div>
+ </div>
+ <div class="seats" id="slots"></div>
+ <div class="lobfoot">
+  <p id="lmsg"></p>
+  <button class="ghost" id="bLeave1">Dil</button>
+  <button class="dark" id="bStart">Fillo lojën</button>
+ </div>
+</section>
+
+<!-- Loja -->
+<section id="game" hidden>
+ <header>
+  <h1>Pesëkatëshi</h1>
+  <span class="katb" id="katb"></span>
+  <div class="scores" id="scores"></div>
+  <span class="tag">Dhoma <b id="gcode"></b></span>
+  <button class="ghost" id="bLeave2">Dil</button>
+ </header>
+ <main id="table">
+  <section class="seat" id="s1"></section>
+  <section class="seat" id="s2"></section>
+  <section class="seat" id="s3"></section>
+  <section id="pile"><div id="pc"></div><div id="plbl"></div></section>
+  <section id="me">
+   <div id="hand" aria-label="Letrat e tua"></div>
+   <div class="bar">
+    <div id="msg" aria-live="polite"></div>
+    <div class="btns">
+     <button class="ghost" id="bHint">Ndihmë</button>
+     <button class="pri" id="bPlay">Luaj</button>
+    </div>
+   </div>
+  </section>
+  <div id="ov"><div class="dlg" id="dlg"></div></div>
+ </main>
+ <div class="lower">
+  <section>
+   <h3>Çfarë ndodhi</h3>
+   <ul id="log"></ul>
+  </section>
+  <section>
+   <h3>Pikët sipas kateve</h3>
+   <div class="scroll"><table class="hist" id="hist"></table></div>
+   <h3>Rregullat shkurt</h3>
+   <ul class="rules">
+    <li><b>5 kate</b>Çdo kat ka Minuset dhe pastaj Shtatat. Çdo kat e fillon lojtari tjetër, në drejtim të akrepave të orës.</li>
+    <li><b>Minuset</b>Ndiq lulen nëse e ke. Dorën e merr letra më e madhe e lules së hapur. Asi është më i madhi, pa atu.</li>
+    <li><b>Pikët e Minuseve</b>Derri K♠ −16, çdo çupë −4, çdo kupë −2 (Q♥ −6), çdo dorë +2. Gjithsej −32.</li>
+    <li><b>Shtatat</b>Çdo lule hapet me shtatën dhe zgjatet në të dy drejtimet: 2 … 7 … K. Asi vendoset pas dyshit ose pas mbretit. Je i detyruar të hedhësh kur mundesh.</li>
+    <li><b>Kur s'ke letër</b>Merr një letër nga lojtari para teje, që zgjedh vetë cilën të japë. Radha jote mbaron.</li>
+    <li><b>Pikët e Shtatave</b>I pari +32, i dyti +16, i treti +8, i fundit +4. Me ortak, pikët e ortakëve mblidhen.</li>
+   </ul>
+  </section>
+ </div>
+</section>
+
+<script src="../config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140b0b);--ink:light-dark(#191314,#f3ecea);--mut:light-dark(#6b5f60,#b8aaa8);--red:light-dark(#c8102e,#ff4d5e);--felt1:#a3161c;--felt2:#560a0d;--acc:#ffd23f;--line:light-dark(#f1e8e6,#2a1a1a);--cw:clamp(46px,9.5vw,74px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+h1{font:400 clamp(32px,5vw,44px)/1.05 "Alfa Slab One",Georgia,serif;margin:0;color:var(--red)}
+h2{font:400 28px/1.1 "Alfa Slab One",Georgia,serif;margin:0 0 12px}
+h3{font:400 22px/1.1 "Alfa Slab One",serif;margin:0 0 12px;color:var(--red)}
+button{font:600 16px "Work Sans",system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:2px solid transparent;cursor:pointer;color:inherit;background:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.ghost{border-color:currentColor}
+.pri{background:var(--acc);color:#2a0507;border-color:var(--acc)}
+.redb{background:var(--red);color:#fff;border-color:var(--red)}
+input{font:16px "Work Sans",system-ui,sans-serif;min-height:48px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+label{font-weight:600;display:block;margin-bottom:6px}
+
+/* Banner për lidhjen */
+#net{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;background:#191314;color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600;box-shadow:0 6px 20px #0006}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:20;background:#fff;color:#2a0507;padding:10px 18px;border-radius:12px;font-weight:600;box-shadow:0 6px 24px #0007;max-width:min(90vw,460px);text-align:center}
+
+/* Hyrja */
+#home{min-height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.poster{background:radial-gradient(ellipse at 40% 35%,var(--felt1),var(--felt2) 80%);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;padding:40px 20px;overflow:hidden}
+.poster h1{color:#fff;font-size:clamp(48px,9vw,88px)}
+.poster p{margin:0;font-size:18px;opacity:.92;text-align:center;max-width:32ch}
+.fan{display:flex;justify-content:center;padding:20px 0 0}
+.fan .card{--cw:clamp(64px,10vw,96px);margin-left:calc(var(--cw)*-.45);transform-origin:50% 120%}
+.fan .card:first-child{margin-left:0}
+.forms{display:flex;flex-direction:column;justify-content:center;gap:22px;padding:36px max(20px,5vw);max-width:520px;width:100%;margin:0 auto}
+.or{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px}
+.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.row{display:flex;gap:8px}
+.row input{flex:1;text-transform:uppercase;letter-spacing:.12em;font-weight:700}
+.stackb{display:flex;flex-direction:column;gap:10px}
+.note{color:var(--mut);font-size:14px;margin:0}
+
+/* Lobby */
+#lobby{min-height:100%;display:flex;flex-direction:column}
+.lobhead{background:radial-gradient(ellipse at 50% 30%,var(--felt1),var(--felt2) 80%);color:#fff;padding:28px max(16px,5vw) 34px;text-align:center}
+.lobhead p{margin:4px 0 14px;opacity:.9}
+.code{font:400 clamp(44px,10vw,72px)/1 "Alfa Slab One",serif;letter-spacing:.08em;color:var(--acc)}
+.lobhead .row{justify-content:center;flex-wrap:wrap}
+.lobhead .ghost{color:#fff}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:28px max(16px,5vw);max-width:1000px;width:100%;margin:0 auto}
+.slot{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--line)}
+.slot .av{flex:none}
+.slot.empty{background:transparent;border:2px dashed var(--line);color:var(--mut)}
+.slot small{display:block;color:var(--mut);font-size:14px}
+.lobfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:0 16px 32px}
+.lobfoot p{flex:1 1 100%;text-align:center;color:var(--mut);margin:0}
+
+/* Loja */
+header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px max(16px,3vw)}
+.scores{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.chip{padding:6px 12px;border-radius:99px;background:var(--line);font-size:14px}
+.chip b{font-weight:800;margin-left:4px}
+.chip.me{outline:2px solid var(--red)}
+.tag{font-size:14px;color:var(--mut)}
+.tag b{color:var(--ink);letter-spacing:.08em}
+#table{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr) minmax(0,1fr);grid-template-rows:auto minmax(190px,1fr) auto;gap:10px;min-height:min(80vh,700px);padding:14px max(12px,2vw) 18px;background:radial-gradient(ellipse at 50% 38%,var(--felt1),var(--felt2) 78%);color:#fff}
+.seat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px;border-radius:14px;border:2px solid transparent}
+.seat.on{border-color:var(--acc);background:#0000002e}
+.seat.away{opacity:.6}
+#s2{grid-column:2;grid-row:1}#s1{grid-column:1;grid-row:2}#s3{grid-column:3;grid-row:2}
+.who{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:100%}
+.nm{font-weight:800;font-size:17px;line-height:1.2;max-width:100%}
+.nm span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nm small{display:block;font-weight:400;opacity:.85;font-size:14px}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:400 20px "Alfa Slab One",serif;background:#fff;color:var(--felt2);box-shadow:0 3px 0 #0005}
+.av.bot{background:#2a0507;color:#fff;border:2px solid #fff}
+/* Tufa e letrave të kundërshtarit, me numrin sipër */
+.stack{--bw:46px;position:relative;flex:none;width:var(--bw);aspect-ratio:5/7;margin:4px 10px}
+.stack i{position:absolute;inset:0;border-radius:6px;border:2px solid #fff;background:repeating-linear-gradient(45deg,#2a0507 0 4px,#8a1217 4px 8px);box-shadow:1px 2px 4px #0007}
+.stack i:nth-child(1){transform:translate(-7px,3px) rotate(-9deg)}
+.stack i:nth-child(2){transform:translate(7px,3px) rotate(9deg)}
+.stack b{position:absolute;inset:0;display:grid;place-items:center;font:400 calc(var(--bw)*.5)/1 "Alfa Slab One",Georgia,serif;color:#fff;text-shadow:0 2px 0 #000,0 0 8px #000}
+.stack.done b{color:var(--acc)}
+.bub{min-height:26px;font-size:14px;font-weight:600;padding:2px 10px;border-radius:99px}
+.bub:not(:empty){background:#fff;color:#2a0507}
+.seat.on .bub{background:var(--acc)}
+#pile{grid-column:2;grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-radius:50%/40%;background:#00000022;padding:16px}
+#pcards{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;min-height:calc(var(--cw)*1.4)}
+#pile.old #pcards{opacity:.45}
+#plbl{font-size:16px;font-weight:600;text-align:center;min-height:24px}
+#me{grid-column:1/-1;grid-row:3;display:flex;flex-direction:column;align-items:stretch;gap:10px;border-radius:14px;padding:8px;border:2px solid transparent}
+#me.on{border-color:var(--acc);background:#0000002e}
+#hand{display:flex;justify-content:center;padding-top:18px;--ov:4px}
+#hand .card+.card{margin-left:var(--ov)}
+.card{position:relative;flex:none;width:var(--cw);aspect-ratio:5/7;border-radius:8px;background:#fff;color:#16181d;border:1px solid #00000030;box-shadow:1px 3px 6px #0005;padding:0;font-family:"Work Sans",sans-serif;transition:transform .12s;min-height:0}
+.card.red{color:#c8102e}
+.cr{position:absolute;top:4px;left:5px;font-weight:800;font-size:max(13px,calc(var(--cw)*.25));line-height:.95;text-align:center}
+.cs{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--cw)*.52);padding-top:18%}
+.joker .cr{font-size:13px}
+.joker .cs{font-size:calc(var(--cw)*.6)}
+#pcards .card{--cw:clamp(40px,7.5vw,60px)}
+#hand .card{cursor:pointer}
+#hand .card.sel{transform:translateY(-18px);box-shadow:0 0 0 3px var(--acc),1px 6px 10px #0006}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+#msg{font-size:16px;flex:1 1 220px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+#table .ghost{color:#fff}
+#ov{position:absolute;inset:0;display:none;place-items:center;background:#1a0405b3;padding:16px;z-index:5}
+#ov.show{display:grid}
+.dlg{background:var(--bg);color:var(--ink);border-radius:16px;padding:24px;width:min(440px,100%);box-shadow:0 20px 50px #0008}
+.dlg ol{padding:0;margin:0 0 16px;list-style:none}
+.dlg li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.dlg li b{color:var(--red)}
+.dlg p{color:var(--mut);margin:0 0 16px}
+.lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;padding:28px max(16px,3vw) calc(40px + env(safe-area-inset-bottom,0px));max-width:1240px;margin:0 auto}
+#log{list-style:none;margin:0;padding:0;font-size:15px}
+#log li{padding:6px 0;border-bottom:1px solid var(--line)}
+#log li:first-child{font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px;margin:0;padding:0;list-style:none}
+.rules li{border-top:3px solid var(--red);padding-top:8px}
+.rules b{display:block}
+@media(max-width:760px){#home{grid-template-columns:minmax(0,1fr)}.poster{padding:32px 16px 28px}}
+/* Telefon vertikal: tavolinë me një lojtar majtas, një lart, një djathtas */
+@media(max-width:640px){
+ header{padding:8px 12px;gap:6px 10px}
+ header h1{font-size:28px}
+ header .scores{order:3;flex:1 1 100%;gap:6px}
+ .chip{padding:4px 10px}
+ #table{grid-template-columns:84px minmax(0,1fr) 84px;grid-template-rows:auto minmax(170px,1fr) auto;gap:6px;padding:8px 6px 12px;min-height:calc(100dvh - 92px)}
+ #s1{grid-column:1;grid-row:2}#s2{grid-column:1/-1;grid-row:1}#s3{grid-column:3;grid-row:2}
+ #pile{grid-column:2;grid-row:2;border-radius:24px;padding:10px 6px}
+ #me{grid-row:3;padding:6px}
+ .seat{padding:6px 2px;gap:4px}
+ .nm{font-size:14px}.nm small{font-size:13px}
+ .av{width:34px;height:34px;font-size:16px}
+ .stack{--bw:40px}
+ .bub{font-size:13px;padding:2px 8px;min-height:22px;max-width:100%}
+ /* Lojtari lart: emri, tufa dhe statusi në një rresht */
+ #s2{flex-direction:row;justify-content:center;gap:10px;padding:4px}
+ #s2 .who{flex-direction:row;gap:8px;text-align:start}
+ #pcards .card{--cw:clamp(34px,10vw,48px)}
+ #plbl{font-size:14px}
+ #hand .card{--cw:clamp(50px,14.5vw,64px)}
+ .lower{grid-template-columns:minmax(0,1fr)}
+}
+/* Telefon horizontal: gjithçka në një ekran, letra më të vogla, butonat në anë */
+@media(max-height:520px) and (orientation:landscape){
+ :root{--cw:clamp(36px,11.5vh,56px)}
+ header{padding:4px 12px;gap:8px}
+ header h1{font-size:22px}
+ .chip{padding:2px 10px}
+ header .tag{display:none}
+ header button{min-height:36px;padding:0 12px}
+ #table{grid-template-columns:minmax(0,1fr) minmax(0,2.6fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:4px;padding:4px 12px 6px;min-height:calc(100dvh - 46px)}
+ .seat{padding:4px;gap:2px}
+ #s2{flex-direction:row;gap:10px}
+ #s2 .who{flex-direction:row;gap:8px;text-align:start}
+ .who{flex-direction:row;gap:6px;text-align:start}
+ .nm{font-size:14px}.nm small{font-size:13px}
+ .av{width:30px;height:30px;font-size:14px}
+ .stack{--bw:34px;margin:2px 8px}
+ .bub{font-size:13px;min-height:20px}
+ #pile{padding:4px;gap:4px}
+ #pcards{min-height:calc(var(--cw)*1.1)}
+ #pcards .card{--cw:clamp(30px,9vh,44px)}
+ #plbl{font-size:14px;min-height:20px}
+ #me{flex-direction:row;align-items:flex-end;gap:10px;padding:4px}
+ #hand{flex:1;padding-top:14px}
+ #hand .card.sel{transform:translateY(-12px)}
+ #me .bar{flex:none;width:200px;flex-direction:column;align-items:stretch;gap:6px}
+ #msg{flex:none;font-size:13px;line-height:1.3}
+ .btns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .btns button{min-height:40px;padding:0 8px}
+ #bPlay{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+
+/* Kthimi te zgjedhja e lojës */
+.back{align-self:flex-start;color:var(--acc2);font-weight:700;text-decoration:none;padding:10px 0;min-height:44px}
+.back:hover{text-decoration:underline}
