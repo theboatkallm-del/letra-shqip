@@ -1,0 +1,53 @@
+# Ndërton aplikacionin Android (APK) te GitHub sa herë ndryshon kodi.
+# APK-ja gjendet te skeda "Actions", te ndërtimi i fundit, poshtë "Artifacts".
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalo Capacitor
+        run: npm install --no-fund --no-audit
+
+      - name: Përgatit faqen e lojës
+        run: npm run www
+
+      - name: Krijo projektin Android
+        run: npx cap add android
+
+      - name: Ikona dhe ekrani i hapjes
+        run: |
+          npm run icon
+          npx capacitor-assets generate --android --iconBackgroundColor "#3a2a20" --iconBackgroundColorDark "#1b1410" --splashBackgroundColor "#1b1410" --splashBackgroundColorDark "#1b1410"
+
+      - name: Sinkronizo
+        run: npx cap sync android
+
+      - name: Ndërto APK
+        working-directory: mobile/android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: letra-shqip-apk
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
